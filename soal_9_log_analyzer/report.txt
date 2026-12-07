@@ -1,0 +1,7 @@
+LOG REPORT
+total lines   : 5
+INFO          : 2
+WARNING       : 1
+ERROR         : 2
+malformed     : 2
+first error   : 2026-12-01 10:15:32 | Database timeout
