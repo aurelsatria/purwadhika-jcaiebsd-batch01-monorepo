@@ -1,0 +1,13 @@
+budi,Teh Tarik,1,15000
+andi,kopi susu,2,18000
+cici,nasi goreng,2,25000
+andi,Nasi Goreng,1,25000
+budi,es teh,3,8000
+broken line without commas
+
+dedi,kopi susu,0,18000
+cici,kopi susu,1,18000
+andi,teh tarik,2,15000
+eka,es teh,2,abc
+dedi,es teh,4,8000
+andi,kopi susu,2,18000
