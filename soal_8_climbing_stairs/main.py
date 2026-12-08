@@ -28,7 +28,14 @@ def climb_stairs(n, cache):
     Fungsi ini HARUS rekursif dan memakai cache (dictionary) sebagai memoization.
     """
     # TODO
-    pass
+    count_ways = 0
+
+    if (n <= 3):
+      count_ways += n
+    else:
+      count_ways += (climb_stairs(n - 1) + climb_stairs(n - 2))
+
+    return count_ways
 
 
 def count_ways(n, cache_path=CACHE_FILE):
