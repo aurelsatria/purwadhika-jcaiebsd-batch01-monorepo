@@ -38,21 +38,24 @@ def analyze_log(log_path):
         "ERROR": 0
     }
 
-    with open(log_path, "r") as file:
-        contents = file.read().split("\n")
-        for item in contents:
-            if item:
-                parsed_line = parse_line(item)
-                if parsed_line:
-                    dict_output["total"] += 1
-                    levels[parsed_line[1]] += 1
-                    if parsed_line[1] == "ERROR" and not dict_output["first_error"]:
-                        dict_output["first_error"] = (parsed_line[0], parsed_line[2])
-                else:
-                    dict_output["malformed"] += 1
-                            
-    dict_output["levels"] = levels
-    return dict_output
+    try:
+        with open(log_path, "r") as file:
+            contents = file.read().split("\n")
+            for item in contents:
+                if item:
+                    parsed_line = parse_line(item)
+                    if parsed_line:
+                        dict_output["total"] += 1
+                        levels[parsed_line[1]] += 1
+                        if parsed_line[1] == "ERROR" and not dict_output["first_error"]:
+                            dict_output["first_error"] = (parsed_line[0], parsed_line[2])
+                    else:
+                        dict_output["malformed"] += 1
+                                
+        dict_output["levels"] = levels
+        return dict_output
+    except FileNotFoundError:
+        return None
 
 
 def write_report(result, report_path):
