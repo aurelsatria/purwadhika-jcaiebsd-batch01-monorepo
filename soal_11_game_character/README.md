@@ -7,7 +7,7 @@
 Kamu membuat sistem karakter untuk game RPG sederhana. Ada karakter biasa (`Character`), dan ada penyihir (`Mage`)
 yang punya semua kemampuan karakter biasa, ditambah mana untuk merapal mantra.
 
-Tulis kodemu di **`game.py`**.
+Tulis kodemu di **`main.py`**.
 
 ## Bagian A - class `Character`
 
@@ -52,12 +52,12 @@ Contoh:
 
 ## Bagian C - Coba sendiri
 
-Di bagian bawah `game.py` ada blok `if __name__ == "__main__":`. Isi dengan kodemu sendiri:
+Di bagian bawah `main.py` ada blok `if __name__ == "__main__":`. Isi dengan kodemu sendiri:
 buat **minimal dua `Character` dan satu `Mage`**, panggil method-nya, lalu `print` hasilnya. Lalu jalankan:
 
 ```bash
 cd soal_1_game_character
-python game.py
+python main.py
 ```
 
 Contoh keluaran yang mungkin kamu hasilkan:
