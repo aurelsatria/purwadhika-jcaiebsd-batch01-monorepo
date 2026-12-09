@@ -62,7 +62,7 @@ class Mage(Character):
         self.mana = max_mana
 
     def cast_spell(self, target, cost, damage):
-        if self.is_alive() and (self.mana > cost):
+        if self.is_alive() and (self.mana >= cost):
             self.mana -= cost
             target.take_damage(damage)
             return True
@@ -97,7 +97,9 @@ if __name__ == "__main__":
     print(merlin.cast_spell(luna, 50, 20))
 
     print(merlin.get_info())
+    goblin.heal(30)
     print(goblin.get_info())
     print(luna.get_info())
 
+    merlin.restore_mana(40)
     print(merlin.get_mana_info())
