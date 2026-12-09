@@ -9,14 +9,14 @@ Ada dua jenis kendaraan:
 class Vehicle:
     """Kendaraan biasa yang bisa disewa."""
 
-    def __int__(self, plate, brand, daily_rate):
+    def __init__(self, plate, brand, daily_rate):
         """
         Simpan plate (plat nomor), brand (merek), dan daily_rate (tarif sewa per hari).
         Kendaraan baru belum disewa (is_rented = False)
         dan belum pernah disewa (total_rental_days = 0).
         """
         self.plate = plate
-        brand = brand
+        self.brand = brand
         self.daily_rate = daily_rate
         self.is_rented = False
         self.total_rental_days = 0
@@ -27,12 +27,15 @@ class Vehicle:
         'B 1234 XY | Toyota | Rp 300000/day | available'
         Status berisi 'rented' jika sedang disewa, selain itu 'available'.
         """
+        # status = "rented" if self.is_rented else "available"
         status = "rented" if self.is_rented else "available"
         print(f"{self.plate} | {self.brand} | Rp {self.daily_rate}/day | {status}")
+        return status
 
     def price_for(self, days):
         """Kembalikan total biaya sewa untuk `days` hari berdasarkan tarif kendaraan ini."""
-        return days * 300000
+        # return days * 300000
+        return days * self.daily_rate
 
     def rent(self, days):
         """
@@ -43,11 +46,11 @@ class Vehicle:
         """
         if self.is_rented or days <= 0:
             return False
-        is_rented = True
+        self.is_rented = True
         self.total_rental_days += days
         return True
 
-    def return_vehicle():
+    def return_vehicle(self):
         """
         Kembalikan kendaraan yang disewa.
         Jika sedang disewa: kendaraan menjadi tidak disewa, return True.
@@ -59,7 +62,7 @@ class Vehicle:
         return True
 
 
-class ElectricVehicle:
+class ElectricVehicle(Vehicle):
     """
     Kendaraan listrik. Punya semua yang dimiliki Vehicle, ditambah baterai.
     battery_level adalah persentase baterai (0 sampai 100).
@@ -67,6 +70,11 @@ class ElectricVehicle:
 
     def __init__(self, plate, brand, daily_rate, battery_level=100):
         """Siapkan atribut Vehicle, lalu simpan battery_level."""
+        super().__init__(
+            plate=plate,
+            brand=brand,
+            daily_rate=daily_rate
+        )
         self.battery_level = battery_level
 
     def has_enough_battery(self, km):
@@ -81,12 +89,17 @@ class ElectricVehicle:
         """
         if not self.has_enough_battery:
             return False
-        self.battery_level -= km // 10
-        return True
 
+        if self.battery_level >= (km // 10):
+            self.battery_level -= km // 10
+        else:
+            self.battery_level = 0
+
+        return True
+        
     def charge(self, percent):
         """Tambah baterai sebanyak `percent` persen. Baterai tidak boleh melebihi 100."""
-        self.battery = min(100, self.battery_level + percent)
+        self.battery_level = min(100, self.battery_level + percent)
 
 
 def main():
