@@ -87,7 +87,7 @@ class ElectricVehicle(Vehicle):
         Berhasil (return True) jika baterai cukup.
         Jika tidak cukup: return False dan baterai tidak berubah.
         """
-        if not self.has_enough_battery:
+        if not self.has_enough_battery():
             return False
 
         if self.battery_level >= (km // 10):
